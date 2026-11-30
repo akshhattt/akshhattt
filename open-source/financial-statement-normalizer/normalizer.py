@@ -65,16 +65,31 @@ def _minor_units(raw_amount: str, scale: int) -> tuple[str, str | None]:
     if not amount.is_finite():
         return "", "invalid_amount"
 
-    multiplier = Decimal(10) ** scale
-    scaled = amount * multiplier
-    integral = scaled.to_integral_value()
+    sign, digits, exponent = amount.as_tuple()
+    if len(digits) > 38 or abs(exponent) > 18:
+        return "", "invalid_amount"
 
-    # Do not silently round financial amounts. A caller must choose a
-    # suitable scale or correct the source value.
-    if scaled != integral:
-        return "", "excess_precision"
+    unscaled = int("".join(str(digit) for digit in digits) or "0")
+    shift = exponent + scale
 
-    return str(int(integral)), None
+    # Build minor units using integer arithmetic, avoiding Decimal context
+    # rounding for large values. Never silently round excess fractional digits.
+    if shift >= 0:
+        if len(str(unscaled)) + shift > 38:
+            return "", "invalid_amount"
+        minor_units = unscaled * (10 ** shift)
+    else:
+        divisor_power = -shift
+        if divisor_power > 38:
+            return "", "excess_precision"
+        divisor = 10 ** divisor_power
+        if unscaled % divisor != 0:
+            return "", "excess_precision"
+        minor_units = unscaled // divisor
+
+    if sign:
+        minor_units = -minor_units
+    return str(minor_units), None
 
 
 def _currency(raw_currency: str) -> tuple[str, str | None]:
