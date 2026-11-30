@@ -1,0 +1,5 @@
+TransactionID,Amount,Currency,Date,Description
+txn_demo_001,1250.00,INR,2026-11-28,Subscription collection
+txn_demo_002,499.50,INR,2026-11-29,Marketplace fee
+txn_demo_003,-75.25,INR,2026-11-29,Customer refund
+txn_demo_004,0.00,INR,2026-11-30,Zero-value adjustment
