@@ -62,6 +62,24 @@ The scale is explicit because currencies do not all use the same number of minor
 
 Rows with issues are still written so they can be reviewed. The command exits with status 2 when any row has validation issues, and status 0 when all rows pass. Configuration or input errors exit with status 1.
 
+## Try the synthetic example
+
+From this directory, run:
+
+```bash
+python normalizer.py \\
+  --input examples/transactions.csv \\
+  --output normalized.csv \\
+  --amount-column Amount \\
+  --minor-unit-scale 2 \\
+  --currency-column Currency \\
+  --date-column Date \\
+  --id-column TransactionID \\
+  --description-column Description
+```
+
+The example file contains synthetic transactions only. Delete the generated `normalized.csv` after reviewing it; it is not committed to the repository.
+
 ## Tests
 
 Run:
@@ -69,6 +87,10 @@ Run:
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+## License
+
+The utility code in this directory is released under the MIT License. See [LICENSE](LICENSE).
 
 ## Scope and limitations
 
