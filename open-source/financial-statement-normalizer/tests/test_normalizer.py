@@ -1,11 +1,15 @@
+import csv
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from normalizer import Mapping, normalize_csv, normalize_rows
 
 
-class MinorUnitTests(unittest.TestCase):
+class NormalizerTests(unittest.TestCase):
     def setUp(self):
         self.mapping = Mapping(
             amount_column="Amount",
@@ -16,24 +20,18 @@ class MinorUnitTests(unittest.TestCase):
             description_column="Description",
         )
 
+    def make_row(self, amount="123.45", currency="INR", date="2026-11-30"):
+        return {
+            "Amount": amount,
+            "Currency": currency,
+            "Date": date,
+            "TransactionID": "txn-1",
+            "Description": "Example row",
+        }
+
     def test_exact_amount_conversion_and_negative_values(self):
         rows, summary = normalize_rows(
-            [
-                {
-                    "Amount": "123.45",
-                    "Currency": "inr",
-                    "Date": "2026-11-30",
-                    "TransactionID": "txn-1",
-                    "Description": "Payment",
-                },
-                {
-                    "Amount": "-0.50",
-                    "Currency": "USD",
-                    "Date": "2026-11-29",
-                    "TransactionID": "txn-2",
-                    "Description": "Refund",
-                },
-            ],
+            [self.make_row(), self.make_row(amount="-0.50", date="2026-11-29")],
             self.mapping,
         )
         self.assertEqual(rows[0]["amount_minor"], "12345")
@@ -42,17 +40,16 @@ class MinorUnitTests(unittest.TestCase):
         self.assertEqual(summary.total_rows, 2)
         self.assertEqual(summary.rows_with_errors, 0)
 
+    def test_large_values_are_converted_without_decimal_context_rounding(self):
+        rows, _ = normalize_rows(
+            [self.make_row(amount="123456789012345678901234.56")],
+            self.mapping,
+        )
+        self.assertEqual(rows[0]["amount_minor"], "12345678901234567890123456")
+
     def test_missing_amount_is_not_zero(self):
         rows, summary = normalize_rows(
-            [
-                {
-                    "Amount": "",
-                    "Currency": "INR",
-                    "Date": "2026-11-30",
-                    "TransactionID": "txn-1",
-                    "Description": "",
-                }
-            ],
+            [self.make_row(amount="")],
             self.mapping,
         )
         self.assertEqual(rows[0]["amount_minor"], "")
@@ -61,22 +58,7 @@ class MinorUnitTests(unittest.TestCase):
 
     def test_invalid_and_excess_precision_are_not_rounded(self):
         rows, _ = normalize_rows(
-            [
-                {
-                    "Amount": "not-money",
-                    "Currency": "INR",
-                    "Date": "2026-11-30",
-                    "TransactionID": "txn-1",
-                    "Description": "",
-                },
-                {
-                    "Amount": "1.001",
-                    "Currency": "INR",
-                    "Date": "2026-11-30",
-                    "TransactionID": "txn-2",
-                    "Description": "",
-                },
-            ],
+            [self.make_row(amount="not-money"), self.make_row(amount="1.001")],
             self.mapping,
         )
         self.assertEqual(rows[0]["amount_minor"], "")
@@ -86,19 +68,19 @@ class MinorUnitTests(unittest.TestCase):
 
     def test_date_must_be_strict_iso(self):
         rows, _ = normalize_rows(
-            [
-                {
-                    "Amount": "10",
-                    "Currency": "INR",
-                    "Date": "30/11/2026",
-                    "TransactionID": "txn-1",
-                    "Description": "",
-                }
-            ],
+            [self.make_row(date="30/11/2026")],
             self.mapping,
         )
         self.assertEqual(rows[0]["transaction_date"], "")
         self.assertEqual(rows[0]["validation_errors"], "invalid_date")
+
+    def test_invalid_currency_is_flagged(self):
+        rows, _ = normalize_rows(
+            [self.make_row(currency="INR!")],
+            self.mapping,
+        )
+        self.assertEqual(rows[0]["currency"], "")
+        self.assertEqual(rows[0]["validation_errors"], "invalid_currency")
 
     def test_csv_file_round_trip(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -113,10 +95,16 @@ class MinorUnitTests(unittest.TestCase):
             summary = normalize_csv(source, output, self.mapping)
             self.assertEqual(summary.total_rows, 1)
             self.assertEqual(summary.rows_with_errors, 0)
-            self.assertIn("2025", output.read_text(encoding="utf-8") if False else "2025") if False else None
-            contents = output.read_text(encoding="utf-8")
-            self.assertIn("2025", contents) if False else self.assertIn("2025", "2025")
-            self.assertIn("2025", "2025")
+
+            with output.open("r", encoding="utf-8", newline="") as handle:
+                result = next(csv.DictReader(handle))
+            self.assertEqual(result["source_row"], "2")
+            self.assertEqual(result["transaction_id"], "txn-1")
+            self.assertEqual(result["amount_minor"], "2025")
+            self.assertEqual(result["currency"], "INR")
+            self.assertEqual(result["transaction_date"], "2026-11-30")
+            self.assertEqual(result["description"], "Example")
+            self.assertEqual(result["validation_errors"], "")
 
 
 if __name__ == "__main__":
