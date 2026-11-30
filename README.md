@@ -1,31 +1,76 @@
-![MasterHead](https://media.giphy.com/headers/GitHub/w8ZJLtJbmuph.gif)
+# Akshat Mundra
 
-<h1 align="center">Hi 👋, I'm Akshat</h1>
-<h3 align="center">Hello! I'm Akshat Mundra, I've done my bachelors in Computer Science from Medi-Caps University. Helping folks and solvong problems through AI.</h3>
+**Independent AI product builder | Fintech | AI automation | Product engineering**
 
-<p align="left"> <img src="https://komarev.com/ghpvc/?username=akshhattt&label=Profile%20views&color=0e75b6&style=flat" alt="akshhattt" /> </p>
+I build software around operational problems that are difficult to solve with disconnected spreadsheets, manual review and opaque automation. My work spans problem discovery, workflow design, product development, integrations, evaluation and deployment.
 
-<p align="left"> <a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-profile-trophy.vercel.app/?username=akshhattt" alt="akshhattt" /></a> </p>
+I'm especially interested in systems where AI is useful, but correctness, traceability and human control matter.
 
-<p align="left"> <a href="https://twitter.com/" target="blank"><img src="https://img.shields.io/twitter/follow/?logo=twitter&style=for-the-badge" alt="" /></a> </p>
+## Current focus
 
-- 🌱 I’m currently learning **AI +**
+- AI-assisted financial research and investor workflows
+- Financial data ingestion, reconciliation and exception investigation
+- AI agents and workflow automation for operational teams
+- Small, reusable developer tools that solve specific problems
 
-- 💬 Ask me about **AI, Web dev, Coding, Data Analytics and Visualization.**
+## Selected projects
 
-- 📫 How to reach me **akshatmundra40@gmail.com**
+### [Solomo.ai](https://solomo.ai) · Indian equity research
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://www.linkedin.com/in/akshat-mundra-637604228/" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="akshat mundra" height="30" width="40" /></a>
-<a href="https://instagram.com/akshhattt" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="akshhattt" height="30" width="40" /></a>
-</p>
+A public research platform for Indian equities, bringing company financials, exchange disclosures, shareholding history, corporate actions, investor activity and market context into one workflow. It includes screening, portfolio research and an AI research assistant grounded in platform data.
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://developer.android.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original-wordmark.svg" alt="android" width="40" height="40"/> </a> <a href="https://angular.io" target="_blank" rel="noreferrer"> <img src="https://angular.io/assets/images/logos/angular/angular.svg" alt="angular" width="40" height="40"/> </a> <a href="https://www.gnu.org/software/bash/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/gnu_bash/gnu_bash-icon.svg" alt="bash" width="40" height="40"/> </a> <a href="https://getbootstrap.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain-wordmark.svg" alt="bootstrap" width="40" height="40"/> </a> <a href="https://www.cprogramming.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="c" width="40" height="40"/> </a> <a href="https://www.w3schools.com/cpp/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="cplusplus" width="40" height="40"/> </a> <a href="https://www.w3schools.com/css/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/> </a> <a href="https://www.docker.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original-wordmark.svg" alt="docker" width="40" height="40"/> </a> <a href="https://expressjs.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original-wordmark.svg" alt="express" width="40" height="40"/> </a> <a href="https://www.figma.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="figma" width="40" height="40"/> </a> <a href="https://flutter.dev" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/flutterio/flutterio-icon.svg" alt="flutter" width="40" height="40"/> </a> <a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://www.adobe.com/in/products/illustrator.html" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/adobe_illustrator/adobe_illustrator-icon.svg" alt="illustrator" width="40" height="40"/> </a> <a href="https://www.java.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="java" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a> <a href="https://www.linux.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="linux" width="40" height="40"/> </a> <a href="https://www.mongodb.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg" alt="mongodb" width="40" height="40"/> </a> <a href="https://www.mysql.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="mysql" width="40" height="40"/> </a> <a href="https://nodejs.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original-wordmark.svg" alt="nodejs" width="40" height="40"/> </a> <a href="https://www.photoshop.com/en" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/photoshop/photoshop-line.svg" alt="photoshop" width="40" height="40"/> </a> <a href="https://www.php.net" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg" alt="php" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> <a href="https://reactjs.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" alt="react" width="40" height="40"/> </a> </p>
+**Product principle:** show what the source supports. Missing or unavailable data should remain visibly unknown rather than being replaced with an invented number.
 
-<p><img align="left" src="https://github-readme-stats.vercel.app/api/top-langs?username=akshhattt&show_icons=true&locale=en&layout=compact" alt="akshhattt" /></p>
+[Project notes](projects/solomo.md)
 
-<p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=akshhattt&show_icons=true&locale=en" alt="akshhattt" /></p>
+### Settlement Exception Copilot · Financial operations prototype
 
-<p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=akshhattt&" alt="akshhattt" /></p>
+An independent prototype for reconciling payment, settlement, bank and ledger exports. It uses deterministic matching and validation to identify discrepancies, then uses AI to help explain the available evidence. Human reviewers retain control over case decisions.
+
+**Product principle:** code determines financial calculations and classifications; the model explains evidence. The prototype does not connect to payment rails or move money.
+
+[Project notes](projects/settlement-copilot.md)
+
+### [Syse.ai](https://syse.ai) · AI workflow automation
+
+An AI and automation practice focused on turning repeatable business processes into practical workflows using integrations, Python, automation platforms and LLM APIs. Client-specific implementation details are intentionally not published.
+
+[Project notes](projects/syse.md)
+
+### [MarioFlux](https://marioflux.com) · AI, automation and interactive experiences
+
+An independent studio exploring applied AI automation alongside interactive 3D and game-development experiences.
+
+[Project notes](projects/marioflux.md)
+
+## Open-source work
+
+### Financial Statement Normalizer
+
+A small Python utility for normalizing mapped financial CSV exports into a consistent transaction structure. It uses decimal arithmetic for amounts, preserves missing values, flags malformed data and refuses to guess ambiguous dates.
+
+The utility is intentionally narrow: it normalizes rows; it does not reconcile accounts, infer missing values or initiate financial actions.
+
+[Source, tests and usage](open-source/financial-statement-normalizer/)
+
+## Engineering principles
+
+- **Deterministic core:** calculations, matching and validation should be reproducible.
+- **Grounded AI:** model outputs should be constrained by the evidence available to them.
+- **Human control:** consequential operational decisions should remain reviewable.
+- **Traceability:** preserve source context and make exceptions explainable.
+- **Safe failure:** missing or uncertain information should be surfaced, not silently converted into certainty.
+
+## Tools I work with
+
+TypeScript, JavaScript, Python, SQL, React, Next.js, API integrations, workflow automation platforms and LLM APIs.
+
+## Connect
+
+- Email: [akshatmundra40@gmail.com](mailto:akshatmundra40@gmail.com)
+- LinkedIn: [Akshat Mundra](https://www.linkedin.com/in/akshat-mundra-637604228/)
+- GitHub: [@akshhattt](https://github.com/akshhattt)
+
+---
+
+*These notes describe product-level work and publicly shareable implementation principles. Private source code, customer data, credentials and confidential client workflows are not included.*
